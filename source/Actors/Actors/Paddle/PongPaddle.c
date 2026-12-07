@@ -13,7 +13,7 @@
 
 #include <Body.h>
 #include <InGameTypes.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <Optics.h>
 #include <VUEngine.h>
 

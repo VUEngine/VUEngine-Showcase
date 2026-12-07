@@ -17,7 +17,7 @@
 #include <InGameTypes.h>
 #include <Languages.h>
 #include <MessageDispatcher.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <PunkDeath.h>
 #include <PunkFrozen.h>
 #include <PunkStopping.h>

@@ -23,7 +23,7 @@
 #include <Keypad.h>
 #include <Languages.h>
 #include <MessageDispatcher.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <Printer.h>
 #include <PongManager.h>
 #include <Singleton.h>

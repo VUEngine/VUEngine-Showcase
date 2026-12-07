@@ -17,7 +17,7 @@
 #include <I18n.h>
 #include <Keypad.h>
 #include <Languages.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <Printer.h>
 #include <Singleton.h>
 #include <VirtualList.h>

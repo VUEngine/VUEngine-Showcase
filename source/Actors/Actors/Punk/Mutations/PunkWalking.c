@@ -14,7 +14,7 @@
 #include <Body.h>
 #include <CollisionsState.h>
 #include <InGameTypes.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <Printer.h>
 #include <Telegram.h>
 

@@ -16,7 +16,7 @@
 #include <GameEvents.h>
 #include <InGameTypes.h>
 #include <MessageDispatcher.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <Optics.h>
 #include <ParticleSystem.h>
 #include <RumbleEffects.h>

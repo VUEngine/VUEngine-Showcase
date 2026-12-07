@@ -12,7 +12,7 @@
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 #include <CollisionsState.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <Telegram.h>
 
 #include "PunkFrozen.h"

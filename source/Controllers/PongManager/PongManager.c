@@ -17,7 +17,7 @@
 #include <GameEvents.h>
 #include <Keypad.h>
 #include <MessageDispatcher.h>
-#include <Messages.h>
+#include <GameMessages.h>
 #include <PongPaddle.h>
 #include <CommunicationsState.h>
 #include <RumbleEffects.h>
