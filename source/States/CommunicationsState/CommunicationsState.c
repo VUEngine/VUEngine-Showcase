@@ -61,7 +61,7 @@ bool CommunicationsState::onEvent(ListenerObject eventFirer, uint16 eventCode)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void CommunicationsState::enter(void* owner)
+void CommunicationsState::enter(ListenerObject owner)
 {
 	Base::enter(this, owner);
 
@@ -85,7 +85,7 @@ void CommunicationsState::enter(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void CommunicationsState::exit(void* owner)
+void CommunicationsState::exit(ListenerObject owner)
 {
 	if(!isDeleted(this->pongManager))
 	{

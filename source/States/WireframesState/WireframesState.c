@@ -31,7 +31,7 @@
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void WireframesState::enter(void* owner) 
+void WireframesState::enter(ListenerObject owner) 
 {
 	Base::enter(this, owner);
 	
@@ -49,7 +49,7 @@ void WireframesState::enter(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void WireframesState::execute(void* owner)
+void WireframesState::execute(ListenerObject owner)
 {
 	Base::execute(this, owner);
 	
@@ -61,7 +61,7 @@ void WireframesState::execute(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void WireframesState::resume(void* owner)
+void WireframesState::resume(ListenerObject owner)
 {
 	Base::resume(this, owner);
 

@@ -151,7 +151,7 @@ void Punk::walk()
 	 * Disable collision checks so this doesn't fire multiple times.
 	 * They are enabled by the Actor when starting to move.
 	 */
-	PunkWalking::checkCollisions(this, true, false);
+	PunkWalking::checkCollisions(this, true);
 
 	Punk::mutateTo(this, PunkWalking::getClass());
 }

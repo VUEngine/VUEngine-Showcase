@@ -47,7 +47,7 @@ bool CollisionsState::onEvent(ListenerObject eventFirer, uint16 eventCode)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void CollisionsState::enter(void* owner)
+void CollisionsState::enter(ListenerObject owner)
 {
 	Base::enter(this, owner);
 
@@ -69,7 +69,7 @@ void CollisionsState::enter(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void CollisionsState::execute(void* owner)
+void CollisionsState::execute(ListenerObject owner)
 {
 	Base::execute(this, owner);
 
@@ -81,7 +81,7 @@ void CollisionsState::execute(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void CollisionsState::exit(void* owner)
+void CollisionsState::exit(ListenerObject owner)
 {
 	Printer::removeEventListener(Printer::getInstance(), ListenerObject::safeCast(this), kEventFontRewritten);
 
@@ -94,7 +94,7 @@ void CollisionsState::exit(void* owner)
  *	The StateMachine calls State::resume when the State is again at the top of its stack
  *  after the previous State at the top has been popped.
  */
-void CollisionsState::resume(void* owner)
+void CollisionsState::resume(ListenerObject owner)
 {
 	Base::resume(this, owner);
 

@@ -56,7 +56,7 @@ enum AnimationSchemes
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void AnimationSchemesState::execute(void* owner)
+void AnimationSchemesState::execute(ListenerObject owner)
 {
 	Base::execute(this, owner);
 

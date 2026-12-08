@@ -82,7 +82,7 @@ bool SoundsState::onEvent(ListenerObject eventFirer, uint16 eventCode)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void SoundsState::enter(void* owner __attribute__ ((unused)))
+void SoundsState::enter(ListenerObject owner __attribute__ ((unused)))
 {
 	Base::enter(this, owner);
 
@@ -96,7 +96,7 @@ void SoundsState::enter(void* owner __attribute__ ((unused)))
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void SoundsState::execute(void* owner __attribute__ ((unused)))
+void SoundsState::execute(ListenerObject owner __attribute__ ((unused)))
 {
 	Base::execute(this, owner);
 	
@@ -105,7 +105,7 @@ void SoundsState::execute(void* owner __attribute__ ((unused)))
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void SoundsState::exit(void* owner __attribute__ ((unused)))
+void SoundsState::exit(ListenerObject owner __attribute__ ((unused)))
 {
 	VUEngine::removeEventListener(VUEngine::getInstance(), ListenerObject::safeCast(this), kEventNextSecondStarted);
 

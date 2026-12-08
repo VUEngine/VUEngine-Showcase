@@ -31,7 +31,7 @@
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void ActorsState::execute(void* owner)
+void ActorsState::execute(ListenerObject owner)
 {
 	Base::execute(this, owner);
 

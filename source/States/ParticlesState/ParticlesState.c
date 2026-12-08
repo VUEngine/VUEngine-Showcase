@@ -44,7 +44,7 @@ enum ParticleTypes
 /*
  * The StateMachine calls State::execute when updated. It is called once per game frame.
  */
-void ParticlesState::execute(void* owner)
+void ParticlesState::execute(ListenerObject owner)
 {
 	Base::execute(this, owner);
 
@@ -198,26 +198,26 @@ void ParticlesState::loadParticles()
 	extern ParticleSystemSpec StarsParticleSystemPhysicalSpec;
 	extern ParticleSystemSpec StarsParticleSystemSolidSpec;
 
-	ParticleSystemSpec* particleSystemActorSpec = NULL;
+	const ActorSpec* particleSystemActorSpec = NULL;
 	int16 yPosition = 0;
 
 	switch(this->particlesType)
 	{
 		case kParticleNormal:
 
-			particleSystemActorSpec = &StarsParticleSystemNormalSpec;
+			particleSystemActorSpec = &StarsParticleSystemNormalSpec.actorSpec;
 			yPosition = -16;
 			break;
 
 		case kParticlePhysical:
 
-			particleSystemActorSpec = &StarsParticleSystemPhysicalSpec;
+			particleSystemActorSpec = &StarsParticleSystemPhysicalSpec.actorSpec;
 			yPosition = 0;
 			break;
 
 		case kParticleSolid:
 
-			particleSystemActorSpec = &StarsParticleSystemSolidSpec;
+			particleSystemActorSpec = &StarsParticleSystemSolidSpec.actorSpec;
 			yPosition = -4;
 			break;
 	}

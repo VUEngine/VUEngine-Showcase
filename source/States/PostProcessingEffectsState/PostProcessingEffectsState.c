@@ -46,7 +46,7 @@ static const PostProcessingEffect _postProcessingEffect[] =
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void PostProcessingEffectsState::exit(void* owner)
+void PostProcessingEffectsState::exit(ListenerObject owner)
 {
 	DisplayUnit::removePostProcessingEffect(_postProcessingEffect[this->selectedPostProcessingEffect], NULL);
 	

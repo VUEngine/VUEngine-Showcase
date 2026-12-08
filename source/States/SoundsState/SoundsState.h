@@ -43,15 +43,15 @@ dynamic_singleton class SoundsState : ShowcaseState
 
 	/// Prepares the object to enter this state.
 	/// @param owner: Object that is entering in this state
-	override void enter(void* owner);
+	override void enter(ListenerObject owner);
 
 	/// Updates the object in this state.
 	/// @param owner: Object that is in this state
-	override void execute(void* owner);
+	override void execute(ListenerObject owner);
 
 	/// Prepares the object to exit this state.
 	/// @param owner: Object that is exiting this state
-	override void exit(void* owner);
+	override void exit(ListenerObject owner);
 
 	/// Process the provided user input.
 	/// @param userInput: Struct with the current user input information

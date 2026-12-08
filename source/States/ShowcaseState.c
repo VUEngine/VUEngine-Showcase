@@ -105,7 +105,7 @@ bool ShowcaseState::onEvent(ListenerObject eventFirer, uint16 eventCode)
 /*
  *	The StateMachine calls State::enter when the State is put at the top of its stack.
  */
-void ShowcaseState::enter(void* owner __attribute__ ((unused)))
+void ShowcaseState::enter(ListenerObject owner __attribute__ ((unused)))
 {
 	Base::enter(this, owner);
 
@@ -138,7 +138,7 @@ void ShowcaseState::enter(void* owner __attribute__ ((unused)))
 /*
  *	The StateMachine calls State::exit when popping the State from its stack.
  */
-void ShowcaseState::exit(void* owner)
+void ShowcaseState::exit(ListenerObject owner)
 {
 	FrameRate::removeEventListener(FrameRate::getInstance(), ListenerObject::safeCast(this), kEventFramerateReady);
 
@@ -155,7 +155,7 @@ void ShowcaseState::exit(void* owner)
  *	The StateMachine calls State::resume when the State is again at the top of its stack
  *  after the previous State at the top has been popped.
  */
-void ShowcaseState::resume(void* owner)
+void ShowcaseState::resume(ListenerObject owner)
 {
 	Base::resume(this, owner);
 

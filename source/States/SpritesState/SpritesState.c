@@ -50,7 +50,7 @@ enum SpriteTypes
  * Mutating the methods affects all the instances of the class.
  * Look for SpritesState::mutateMethod below in SpritesState::createSprite.
  */
-void SpritesState::execute(void* owner)
+void SpritesState::execute(ListenerObject owner)
 {
 	Base::execute(this, owner);
 
@@ -295,7 +295,7 @@ void SpritesState::destroySprite()
  * Mutating the methods affects all the instances of the class.
  * At runtime we override SpritesState::execute.
  */
-void SpritesState::executeSpriteVerticalTranslation(void* owner)
+void SpritesState::executeSpriteVerticalTranslation(ListenerObject owner)
 {
 	Base::execute(this, owner);
 
@@ -323,7 +323,7 @@ void SpritesState::executeSpriteVerticalTranslation(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void SpritesState::executeSpriteHorizontalTranslation(void* owner)
+void SpritesState::executeSpriteHorizontalTranslation(ListenerObject owner)
 {
 	Base::execute(this, owner);
 
@@ -351,7 +351,7 @@ void SpritesState::executeSpriteHorizontalTranslation(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void SpritesState::executeSpriteRotation(void* owner)
+void SpritesState::executeSpriteRotation(ListenerObject owner)
 {
 	Base::execute(this, owner);
 
@@ -390,7 +390,7 @@ void SpritesState::executeSpriteRotation(void* owner)
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-void SpritesState::executeSpriteFullTranslation(void* owner)
+void SpritesState::executeSpriteFullTranslation(ListenerObject owner)
 {
 	Base::execute(this, owner);
 

@@ -17,7 +17,7 @@
 
 enum Messages
 {
-	kMessageCollisionsStateNoMessage = kMessageGameFirst + 1,
+	kMessageCollisionsStateNoMessage = kMessagePlatformFirst + 1,
 	kMessageCollisionsStatePrintActorStatus,
 	kMessageCollisionsStateResuscitate,
 	kMessagePongBallStartMoving,

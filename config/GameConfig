@@ -94,11 +94,11 @@
 		"memoryPools": {
 			"pools": [
 				{
-					"objects": 650,
+					"objects": 640,
 					"size": 16
 				},
 				{
-					"objects": 1650,
+					"objects": 1600,
 					"size": 20
 				},
 				{
