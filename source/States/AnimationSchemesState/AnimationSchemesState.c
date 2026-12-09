@@ -13,6 +13,7 @@
 
 #include <string.h>
 
+#include <BgmapTexture.h>
 #include <BgmapTextureManager.h>
 #include <TileSet.h>
 #include <I18n.h>
@@ -33,8 +34,6 @@
 // CLASS' MACROS
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-// This is a hack: 
-#define PRINTABLE_BGMAP_AREA	1792
 
 //——————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 // CLASS' DATA
@@ -417,29 +416,100 @@ void AnimationSchemesState::showCharMemory()
 
 void AnimationSchemesState::showBgmapMemory()
 {
-	int32 topBorder = 20;
-	int32 bottomBorder = 1;
-	int32 leftBorder = kAnimationsMultiframeTexture != this->animationScheme ? 28 : 1;
-	int32 rightBorder = 0;
-	int32 mxDisplacement = 0;
-	int32 myDisplacement = 0;
+	// Screen area (in tiles) where the copy of the BGMAP memory is displayed
+	int16 topBorder = 20;
+	int16 bottomBorder = 1;
+	int16 leftBorder = kAnimationsMultiframeTexture != this->animationScheme ? 28 : 1;
 
-	uint32 numberOfHWORDS = __SCREEN_WIDTH_IN_TILES - leftBorder - rightBorder;
-	uint32 xOffset = leftBorder;
+	/*
+	 * Find the area of BGMAP memory that the sprites' textures occupy. Depending on the scheme,
+	 * there are three textures (not shared) or a single one (shared and multiframe), which
+	 * in the latter case holds all the animation frames side by side.
+	 */
+	int8 segment = -1;
+	int16 left = 64;
+	int16 top = 64;
+	int16 right = 0;
+	int16 bottom = 0;
 
-	for(int32 row = 0; row < __SCREEN_HEIGHT_IN_TILES - topBorder - bottomBorder; row++)
+	for(VirtualNode node = VirtualList::begin(this->animatedSprites); NULL != node; node = VirtualNode::getNext(node))
 	{
-		/*
-		 * Normally, we shouldn't touch graphic memory directly, and the usage
-		 * of PRINTABLE_BGMAP_AREA is a hack. But this showcases that the engine
-		 * doesn't restrict low level access if desired.
-		 */
-		Mem::copyHWORD
-		(
-			AnimationSchemesState::getPrintingAddress(this) + ((row + topBorder) << 6) + xOffset,
-			AnimationSchemesState::getPrintingAddress(this) + PRINTABLE_BGMAP_AREA + ((row + myDisplacement) << 6) + mxDisplacement,
-			numberOfHWORDS
-		);
+		Sprite animatedSprite = Sprite::safeCast(VirtualNode::getData(node));
+
+		if(isDeleted(animatedSprite))
+		{
+			continue;
+		}
+
+		BgmapTexture texture = BgmapTexture::safeCast(Sprite::getTexture(animatedSprite));
+
+		if(isDeleted(texture) || 0 > BgmapTexture::getSegment(texture))
+		{
+			continue;
+		}
+
+		if(0 > segment)
+		{
+			segment = BgmapTexture::getSegment(texture);
+		}
+		else if(segment != BgmapTexture::getSegment(texture))
+		{
+			continue;
+		}
+
+		// Multiframe textures lay their frames out in rows of framesPerRow frames
+		const TextureSpec* textureSpec = Texture::getSpec(texture);
+		uint16 framesPerRow = Texture::getFramesPerRow(textureSpec);
+		uint16 rowsOfFrames = (Texture::getNumberOfFrames(texture) + framesPerRow - 1) / framesPerRow;
+
+		if(Texture::isSingleFrame(texture))
+		{
+			rowsOfFrames = 1;
+		}
+
+		int16 textureLeft = BgmapTexture::getXOffset(texture);
+		int16 textureTop = BgmapTexture::getYOffset(texture);
+		int16 textureRight = textureLeft + framesPerRow * Texture::getCols(texture);
+		int16 textureBottom = textureTop + rowsOfFrames * Texture::getRows(texture);
+
+		left = textureLeft < left ? textureLeft : left;
+		top = textureTop < top ? textureTop : top;
+		right = textureRight > right ? textureRight : right;
+		bottom = textureBottom > bottom ? textureBottom : bottom;
+	}
+
+	if(0 > segment || left >= right || top >= bottom)
+	{
+		return;
+	}
+
+	int16 cols = right - left;
+	int16 rows = bottom - top;
+	int16 availableRows = __SCREEN_HEIGHT_IN_TILES - topBorder - bottomBorder;
+
+	// Shift the display area to the left if it is too narrow for the textures
+	int16 xOffset = leftBorder;
+
+	if(xOffset + cols > __SCREEN_WIDTH_IN_TILES)
+	{
+		xOffset = __SCREEN_WIDTH_IN_TILES - cols;
+		xOffset = 0 > xOffset ? 0 : xOffset;
+	}
+
+	cols = xOffset + cols > __SCREEN_WIDTH_IN_TILES ? __SCREEN_WIDTH_IN_TILES - xOffset : cols;
+	rows = rows > availableRows ? availableRows : rows;
+
+	/*
+	 * Normally, we shouldn't touch graphics memory directly. But this showcases that the engine
+	 * doesn't restrict low level access if desired. The BGMAP entries are copied as they are,
+	 * so they reference the same CHARs as the sprites' textures.
+	 */
+	uint16* source = (uint16*)__BGMAP_SEGMENT(segment) + (top << 6) + left;
+	uint16* destination = AnimationSchemesState::getPrintingAddress(this) + (topBorder << 6) + xOffset;
+
+	for(int16 row = 0; row < rows; row++)
+	{
+		Mem::copyHWORD(destination + (row << 6), source + (row << 6), cols);
 	}
 }
 
